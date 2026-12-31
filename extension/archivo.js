@@ -1,5 +1,6 @@
-(() => {
+(async () => {
   'use strict';
+  if (!(await chrome.storage.local.get({enabled: true})).enabled) return;
   if (location.pathname !== '/ios/') return;
   const page = Number(new URLSearchParams(location.search).get('page') || 1);
   const url = n => '/ios/?page=' + n;

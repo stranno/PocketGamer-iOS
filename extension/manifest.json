@@ -2,8 +2,14 @@
   "manifest_version": 3,
   "name": "Pocket Gamer · Archivo iOS",
   "description": "Browse the iOS archive by date and read articles and reviews in a simplified layout.",
-  "version": "1.2.1",
-  "permissions": ["declarativeNetRequestWithHostAccess"],
+  "version": "1.3.0",
+  "permissions": ["declarativeNetRequestWithHostAccess", "storage"],
+  "background": {"service_worker": "background.js"},
+  "icons": {"16":"icons/16.png", "32":"icons/32.png", "48":"icons/48.png", "128":"icons/128.png"},
+  "action": {
+    "default_title": "Pocket Gamer · Desactivar vista simplificada",
+    "default_icon": {"16":"icons/16.png", "24":"icons/24.png", "32":"icons/32.png", "48":"icons/48.png", "64":"icons/64.png"}
+  },
   "host_permissions": ["https://www.pocketgamer.com/*"],
   "declarative_net_request": {
     "rule_resources": [{"id":"archivo", "enabled":true, "path":"rules.json"}]

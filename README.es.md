@@ -1,3 +1,5 @@
+<p align="center"><img src="./docs/icon.svg" width="104" height="104" alt="Pocket Gamer · iOS"></p>
+
 <h1 align="center">Pocket Gamer · Archivo de iOS</h1>
 
 <p align="center">Explora la historia de los juegos de iOS por fecha, desde las primeras reseñas del iPhone.</p>
@@ -14,12 +16,18 @@ Esta extensión para Chrome y Edge permite buscar juegos en Pocket Gamer por fec
 
 ## Instalación y actualizaciones
 
-1. Descarga **Source code (zip)** desde la [versión 1.2.1](https://github.com/stranno/PocketGamer-iOS/releases/tag/v1.2.1) y descomprímelo en una carpeta permanente. También puedes usar el repositorio directamente. No necesitas compilar ni instalar dependencias.
+1. Descarga **Source code (zip)** desde la [versión 1.3.0](https://github.com/stranno/PocketGamer-iOS/releases/tag/v1.3.0) y descomprímelo en una carpeta permanente. También puedes usar el repositorio directamente. No necesitas compilar ni instalar dependencias.
 2. Abre `chrome://extensions` o `edge://extensions` y activa el **Modo de desarrollador**.
 3. Pulsa **Cargar descomprimida** y selecciona la carpeta `extension`, donde está `manifest.json`.
 4. Recarga las pestañas de Pocket Gamer que tengas abiertas.
 
-Para actualizar, sustituye los archivos en la misma carpeta, pulsa **Recargar** en la ficha de la extensión y actualiza la página. Para restaurar la web original en todo el sitio, desactiva la extensión y recarga.
+Para actualizar, sustituye los archivos en la misma carpeta, pulsa **Recargar** en la ficha de la extensión y actualiza la página.
+
+## Activar y desactivar desde la barra
+
+Abre el menú de extensiones y fija el icono del móvil con la cruceta turquesa. Pulsa una vez para volver a la web original y otra para recuperar la vista simplificada. **OFF** indica que la vista simplificada está apagada.
+
+El cambio es global y recarga las pestañas abiertas del archivo y los artículos compatibles. La extensión utiliza el permiso de almacenamiento para recordar esta preferencia en el navegador, incluso después de reiniciarlo.
 
 ## Copiar el nombre de un juego
 
@@ -54,6 +62,7 @@ La extensión no guarda el historial de navegación ni incorpora herramientas de
 | Archivo | Función |
 | --- | --- |
 | `extension/manifest.json` | Metadatos, permisos y registro de scripts |
+| `extension/background.js` | Interruptor de la barra y estado de la vista |
 | `extension/rules.json` | Patrones de URL y política de seguridad |
 | `extension/archivo.js` | Cuadrícula, selección de títulos, paginación y búsqueda por fecha |
 | `extension/articulo.js` | Vista de lectura de noticias, reseñas y listas |

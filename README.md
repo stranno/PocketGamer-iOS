@@ -1,3 +1,5 @@
+<p align="center"><img src="./docs/icon.svg" width="104" height="104" alt="Pocket Gamer · iOS"></p>
+
 <h1 align="center">Pocket Gamer · iOS Archive</h1>
 
 <p align="center">Explore iOS gaming history by date, all the way back to the earliest iPhone reviews.</p>
@@ -14,12 +16,18 @@ This Chrome and Edge extension lets you search Pocket Gamer by publication date,
 
 ## Install or update
 
-1. Download **Source code (zip)** from the [v1.2.1 release](https://github.com/stranno/PocketGamer-iOS/releases/tag/v1.2.1) and extract it to a permanent folder. You can also use the repository directly. No build step or external packages are required.
+1. Download **Source code (zip)** from the [v1.3.0 release](https://github.com/stranno/PocketGamer-iOS/releases/tag/v1.3.0) and extract it to a permanent folder. You can also use the repository directly. No build step or external packages are required.
 2. Open `chrome://extensions` or `edge://extensions` and enable **Developer mode**.
 3. Choose **Load unpacked** and select the `extension` folder containing `manifest.json`.
 4. Refresh any open Pocket Gamer tabs.
 
-After updating the files in place, click **Reload** on the extension card and refresh the site. To restore the original site everywhere, disable the extension and refresh.
+After updating the files in place, click **Reload** on the extension card and refresh the site.
+
+## Switch views from the toolbar
+
+Open the extensions menu and pin the phone icon with the turquoise D-pad. Click once to restore the original site and again to switch back to the reader. **OFF** means the reader is paused.
+
+Switching views reloads open archive and supported article tabs. The setting applies across tabs. The extension uses the storage permission to remember this preference locally across browser restarts.
 
 ## Copy a game name
 
@@ -54,6 +62,7 @@ The extension stores no browsing history and includes no analytics. Archive quer
 | File | Purpose |
 | --- | --- |
 | `extension/manifest.json` | Extension metadata, permissions and content scripts |
+| `extension/background.js` | Toolbar toggle and reader state |
 | `extension/rules.json` | URL matching and content security policy |
 | `extension/archivo.js` | Grid, title selection, pagination and date search |
 | `extension/articulo.js` | Reading view for news, reviews and lists |

@@ -1,5 +1,6 @@
-(() => {
+(async () => {
   'use strict';
+  if (!(await chrome.storage.local.get({enabled: true})).enabled) return;
   const url = new URL(location.href);
   // Match the header rule. Leave URLs with query strings unchanged.
   if (url.search || !/^\/[^/]+\/[^/]+\/$/.test(url.pathname)) return;
