@@ -14,7 +14,7 @@ Esta extensión para Chrome y Edge permite buscar juegos en Pocket Gamer por fec
 
 ## Instalación y actualizaciones
 
-1. Descarga **PocketGamer-iOS-1.2.1.zip** desde la [versión 1.2.1](https://github.com/stranno/PocketGamer-iOS/releases/tag/v1.2.1) y descomprímelo en una carpeta permanente. También puedes usar el repositorio directamente. No necesitas compilar ni instalar dependencias.
+1. Descarga **Source code (zip)** desde la [versión 1.2.1](https://github.com/stranno/PocketGamer-iOS/releases/tag/v1.2.1) y descomprímelo en una carpeta permanente. También puedes usar el repositorio directamente. No necesitas compilar ni instalar dependencias.
 2. Abre `chrome://extensions` o `edge://extensions` y activa el **Modo de desarrollador**.
 3. Pulsa **Cargar descomprimida** y selecciona la carpeta `extension`, donde está `manifest.json`.
 4. Recarga las pestañas de Pocket Gamer que tengas abiertas.

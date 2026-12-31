@@ -14,7 +14,7 @@ This Chrome and Edge extension lets you search Pocket Gamer by publication date,
 
 ## Install or update
 
-1. Download **PocketGamer-iOS-1.2.1.zip** from the [v1.2.1 release](https://github.com/stranno/PocketGamer-iOS/releases/tag/v1.2.1) and extract it to a permanent folder. You can also use the repository directly. No build step or external packages are required.
+1. Download **Source code (zip)** from the [v1.2.1 release](https://github.com/stranno/PocketGamer-iOS/releases/tag/v1.2.1) and extract it to a permanent folder. You can also use the repository directly. No build step or external packages are required.
 2. Open `chrome://extensions` or `edge://extensions` and enable **Developer mode**.
 3. Choose **Load unpacked** and select the `extension` folder containing `manifest.json`.
 4. Refresh any open Pocket Gamer tabs.
