@@ -1,12 +1,20 @@
-# Pocket Gamer iOS Archive
+<h1 align="center">Pocket Gamer · iOS Archive</h1>
 
-A Chrome and Edge extension for browsing the history of iOS games on Pocket Gamer. Search by publication date, copy a game name from the grid, or open a review in a compact reading view. The interface is in Spanish.
+<p align="center">Explore iOS gaming history by date, all the way back to the earliest iPhone reviews.</p>
 
-[Browse the archive](https://www.pocketgamer.com/ios/?page=1987) · [Read the Chopper review](https://www.pocketgamer.com/chopper/review/)
+<p align="center"><strong>✓ English</strong> &nbsp; <a href="./README.es.md"><img src="./docs/es.svg" alt="Leer en español" align="middle"></a></p>
+
+<p align="center">
+  <a href="https://github.com/stranno/PocketGamer-iOS/releases/latest"><strong>↓ Download extension</strong></a>
+  &nbsp; · &nbsp; <a href="https://www.pocketgamer.com/ios/?page=1987">Browse the archive</a>
+  &nbsp; · &nbsp; <a href="https://www.pocketgamer.com/chopper/review/">Chopper review</a>
+</p>
+
+This Chrome and Edge extension lets you search Pocket Gamer by publication date, copy game titles from a grid and read reviews in a compact layout. The extension interface is in Spanish.
 
 ## Install or update
 
-1. Keep the source files in a permanent folder. The extension requires no build step or external packages.
+1. Download **PocketGamer-iOS-1.2.1.zip** from the [v1.2.1 release](https://github.com/stranno/PocketGamer-iOS/releases/tag/v1.2.1) and extract it to a permanent folder. You can also use the repository directly. No build step or external packages are required.
 2. Open `chrome://extensions` or `edge://extensions` and enable **Developer mode**.
 3. Choose **Load unpacked** and select the `extension` folder containing `manifest.json`.
 4. Refresh any open Pocket Gamer tabs.
