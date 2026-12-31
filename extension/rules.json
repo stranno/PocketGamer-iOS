@@ -1,0 +1,15 @@
+[{
+  "id": 1,
+  "action": {
+    "type": "modifyHeaders",
+    "responseHeaders": [{
+      "header": "content-security-policy",
+      "operation": "append",
+      "value": "script-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'"
+    }]
+  },
+  "condition": {
+    "regexFilter": "^https://www[.]pocketgamer[.]com/(ios/([?].*)?|[^/?]+/[^/?]+/)$",
+    "resourceTypes": ["main_frame"]
+  }
+}]

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Pocket Gamer · Archivo iOS",
+  "description": "Archivo de iOS con búsqueda por fecha y lectura simplificada de artículos y reseñas.",
+  "version": "1.2.0",
+  "permissions": ["declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["https://www.pocketgamer.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [{"id":"archivo", "enabled":true, "path":"rules.json"}]
+  },
+  "content_scripts": [{
+    "matches": ["https://www.pocketgamer.com/ios/", "https://www.pocketgamer.com/ios/?*"],
+    "js": ["archivo.js"],
+    "run_at": "document_end"
+  }, {
+    "matches": ["https://www.pocketgamer.com/*/*"],
+    "js": ["articulo.js"],
+    "run_at": "document_end"
+  }]
+}
