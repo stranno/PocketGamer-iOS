@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Pocket Gamer · Archivo iOS",
-  "description": "Archivo de iOS con búsqueda por fecha y lectura simplificada de artículos y reseñas.",
-  "version": "1.2.0",
+  "description": "Browse the iOS archive by date and read articles and reviews in a simplified layout.",
+  "version": "1.2.1",
   "permissions": ["declarativeNetRequestWithHostAccess"],
   "host_permissions": ["https://www.pocketgamer.com/*"],
   "declarative_net_request": {

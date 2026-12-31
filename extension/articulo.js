@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const url = new URL(location.href);
-  // Coincide con la regla de cabeceras. Las consultas conservan la web normal.
+  // Match the header rule. Leave URLs with query strings unchanged.
   if (url.search || !/^\/[^/]+\/[^/]+\/$/.test(url.pathname)) return;
   const root = document.querySelector('.article-container .view-area.article');
   const body = root?.querySelector('.body-copy');
@@ -26,11 +26,11 @@
     try {
       const target = new URL(value, location.href);
       if (['http:', 'https:'].includes(target.protocol)) return target.href;
-    } catch { /* Enlace incompleto del archivo. */ }
+    } catch { /* Ignore malformed archive links. */ }
     return null;
   }
 
-  // Reconstruir solo contenido editorial, sin copiar eventos ni estilos del sitio.
+  // Keep editorial content and discard site event handlers and styles.
   const allowed = new Set('p h2 h3 h4 h5 h6 blockquote em i b strong u s del sup sub br hr ul ol li figure figcaption pre code table thead tbody tr th td details summary'.split(' '));
   function copy(node, parent) {
     if (node.nodeType === Node.TEXT_NODE) {

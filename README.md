@@ -1,56 +1,62 @@
-# Pocket Gamer · Archivo iOS
+# Pocket Gamer iOS Archive
 
-Extensión de escritorio para Chrome y Edge que permite recorrer el archivo de iOS de Pocket Gamer por fecha y leer los artículos en una vista compacta. Usa Manifest V3 y funciona sin compilación, dependencias ni servidor propio.
+A Chrome and Edge extension for browsing the history of iOS games on Pocket Gamer. Search by publication date, copy a game name from the grid, or open a review in a compact reading view. The interface is in Spanish.
 
-[Explorar el archivo](https://www.pocketgamer.com/ios/?page=1987) · [Leer la reseña de Chopper](https://www.pocketgamer.com/chopper/review/)
+[Browse the archive](https://www.pocketgamer.com/ios/?page=1987) · [Read the Chopper review](https://www.pocketgamer.com/chopper/review/)
 
-## Instalación
+## Install or update
 
-1. Guarda el proyecto en una carpeta permanente.
-2. Abre `chrome://extensions` o `edge://extensions` y activa el modo de desarrollador.
-3. Pulsa **Cargar descomprimida** y selecciona la carpeta `extension`, que contiene `manifest.json`.
-4. Recarga las pestañas de Pocket Gamer que ya estuvieran abiertas.
+1. Keep the source files in a permanent folder. The extension requires no build step or external packages.
+2. Open `chrome://extensions` or `edge://extensions` and enable **Developer mode**.
+3. Choose **Load unpacked** and select the `extension` folder containing `manifest.json`.
+4. Refresh any open Pocket Gamer tabs.
 
-Para actualizar, aplica los cambios en la misma carpeta, pulsa **Recargar** en la ficha de la extensión y actualiza las pestañas. Para volver a la web normal en todo el sitio, desactiva la extensión y recarga.
+After updating the files in place, click **Reload** on the extension card and refresh the site. To restore the original site everywhere, disable the extension and refresh.
 
-## Buscar un juego
+## Copy a game name
 
-- **Cuadrícula.** Carga hasta diez páginas consecutivas sin esperar al scroll. Cada grupo corresponde a una página de Pocket Gamer. Las reseñas llevan estrellas sobre la imagen. Si se interrumpe una descarga, **Reintentar** continúa desde la página pendiente.
-- **Navegación.** Usa **Recientes** y **Antiguos** para moverte por bloques o escribe una página y pulsa **Ir**. Con Ctrl + clic puedes abrir un artículo sin perder la posición en la cuadrícula.
-- **Fecha.** Selecciona un día y pulsa **Buscar fecha**. La extensión compara las fechas de distintas páginas y descarta la mitad del intervalo en cada paso. Para unas 2.000 páginas suele necesitar unas doce consultas. Respeta el día publicado sin convertir la zona horaria.
-- **Resultados.** Las coincidencias se resaltan en el bloque. Si no encuentra el día exacto, muestra una página cercana. La búsqueda presupone orden cronológico descendente. Las actualizaciones del índice pueden desplazar resultados, por lo que conviene guardar el enlace permanente del artículo.
+In version 1.2.1, only the title opens an article. Drag across the words you want and press **Ctrl+C**. You can start in the space beside the title or directly on the text. Clicking the image, stars, date, category or empty space leaves the grid open. Click the title to read the article or use **Ctrl+click** to open a new tab.
 
-## Leer un artículo
+## Browse by page or date
 
-La versión 1.2 reúne en una columna el título, la fecha, la firma, las plataformas, las imágenes y el texto. Las reseñas incluyen estrellas y veredicto cuando Pocket Gamer los publica. Si el artículo contiene un identificador de iOS, se muestra un enlace a la App Store. Los juegos antiguos pueden haber sido retirados.
+The grid loads up to ten consecutive pages without waiting for scrolling. Each group represents one original page. Gold stars identify reviews and show the original rating when available. Choose **Reintentar** to resume an interrupted batch.
 
-**Archivo iOS** vuelve al bloque de origen si el navegador comunica su dirección. En caso contrario abre el inicio del índice. El botón Atrás del navegador permite recuperar la navegación anterior.
+- **Recientes** moves back ten page numbers toward newer posts. **Antiguos** opens the next batch of older posts. Enter a page number and choose **Ir** to jump directly.
+- **Buscar fecha** narrows the search by half at each step. An archive of roughly 2,000 pages usually takes about twelve requests. The search uses the publication date as printed, without time zone conversion.
+- Matching cards are highlighted. If there is no exact match, the reader shows a nearby page. Results rely on reverse chronological order. New posts and edits can shift page numbers, so bookmark the article URL for a lasting reference.
 
-**Ver original** abre el artículo con `?page=1`. Resulta útil para consultar galerías, vídeos o listas que dependen de JavaScript. El lector conserva las entradas presentes en el HTML y convierte los vídeos compatibles en enlaces. La vista original puede mostrar publicidad.
+## Read an article
 
-## Alcance y privacidad
+The reader keeps the headline, byline, date, platforms, images and article text. Reviews can include a rating and verdict. An App Store link appears when the page provides an iOS identifier. Older games may no longer be available.
 
-La extensión solicita acceso a `https://www.pocketgamer.com/*` para leer el HTML y aplicar una política de seguridad al documento principal. La regla limita scripts, marcos y objetos en el índice `/ios/` y en rutas de dos segmentos con barra final y sin consulta, como `/chopper/review/`.
+**Archivo iOS** returns to the source batch when the browser supplies its URL. Otherwise it opens the first archive page. Use the browser Back button to return through your history.
 
-El lector solo sustituye la página cuando detecta una estructura de artículo con título y cuerpo. La regla de seguridad se aplica antes de conocer el HTML, así que también puede afectar a funciones interactivas de otras páginas con ese patrón de URL. Los artículos de otras plataformas que compartan el formato también se simplifican.
+**Ver original** opens the article with `?page=1`. Use it for interactive galleries, videos and lists. The reader shows the list entries available in the HTML and converts supported video embeds into links. The original view may display ads.
 
-La extensión no guarda historial ni incorpora analítica. Las consultas de páginas se dirigen a Pocket Gamer. Las imágenes se solicitan a sus servidores de origen, que pueden ser de terceros.
+## Scope and privacy
 
-## Estructura
+The extension uses Manifest V3 and requests access to `https://www.pocketgamer.com/*`. It restricts scripts, frames and objects in the main document of the iOS index and on two-segment paths with a trailing slash and no query string, such as `/chopper/review/`.
 
-| Archivo | Función |
+The reader checks for an article heading and body before replacing the layout. The browser applies the security policy before the page structure is known, so other pages matching that URL pattern may lose interactive features. This includes pages outside the iOS archive. Articles on other platforms with the same layout also use the reader.
+
+The extension stores no browsing history and includes no analytics. Archive queries go to Pocket Gamer. Images are fetched from their original hosts, which may include third parties.
+
+## Source files
+
+| File | Purpose |
 | --- | --- |
-| `extension/manifest.json` | Versión, permisos y registro de scripts |
-| `extension/rules.json` | Política de seguridad por ruta |
-| `extension/archivo.js` | Cuadrícula, navegación y búsqueda por fecha |
-| `extension/articulo.js` | Lectura de noticias, reseñas y listas |
+| `extension/manifest.json` | Extension metadata, permissions and content scripts |
+| `extension/rules.json` | URL matching and content security policy |
+| `extension/archivo.js` | Grid, title selection, pagination and date search |
+| `extension/articulo.js` | Reading view for news, reviews and lists |
 
-## Comprobación manual
+## Manual checks
 
-1. Abre el archivo y comprueba que carga las páginas del bloque sin desplazarte.
-2. Busca una fecha visible y comprueba el resaltado.
-3. Abre **Chopper Review**. Comprueba la fecha del 22 de julio de 2008, la puntuación de 4 sobre 5, la imagen, el veredicto y el identificador de App Store `284896685`.
-4. Prueba **Ver original** y vuelve atrás. Comprueba que **Archivo iOS** regresa al índice.
-5. Abre una noticia y verifica que se mantienen el subtítulo y los enlaces del texto.
+1. Open a numbered archive page and wait for the batch to load without scrolling.
+2. Drag over part of a title, copy it and paste it into a text editor. Verify that only the selected words appear and the archive stays open.
+3. Click the thumbnail, date and stars. Check that the URL stays unchanged. Click the title and verify that the article opens.
+4. Search for a visible date and confirm that matching cards are highlighted.
+5. Open **Chopper Review**. Check the publication date of 22 July 2008, the 4/5 rating, image, verdict and App Store ID `284896685`.
+6. Try **Ver original**, go back and follow **Archivo iOS**. Open a news article and check its subtitle and inline links.
 
-Proyecto independiente de Pocket Gamer. El contenido editorial y las imágenes se consultan en la web original y pertenecen a sus respectivos titulares.
+This independent project is unaffiliated with Pocket Gamer. Editorial content and images remain the property of their respective owners.
